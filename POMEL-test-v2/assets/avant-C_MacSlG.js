@@ -1,0 +1,21 @@
+import{K as g,t as S,E as $,x as d,Y as k,a1 as w,a2 as x,A as E,a5 as L,T as R}from"./index-xNMMFawf.js";import{m as T}from"./fruit-Ck79Dt-V.js";import{offerS3 as j}from"./login--xWZdL_R.js";const m=t=>String(t).padStart(2,"0"),M=t=>{const e=Math.max(0,Math.floor(t/1e3));return{d:Math.floor(e/86400),h:Math.floor(e%86400/3600),m:Math.floor(e%3600/60),s:e%60}},F={async mount(t){const e=new Date(g.state.launch_at),i=e.toLocaleDateString("fr-FR",{weekday:"long",timeZone:"Europe/Paris"}),p=e.toLocaleDateString("fr-FR",{day:"numeric",month:"long",timeZone:"Europe/Paris"}),c=e.toLocaleTimeString("fr-FR",{hour:"numeric",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":"," h ");t.innerHTML=`
+    <div class="page prelaunch-page">
+      <section class="hero">
+        <div class="hero-text stack" style="--gap:26px">
+          <span class="eyebrow">Saison 4 · Agrume · Ouverture</span>
+          <h1 class="display">Pomel ouvre<br><b>${i}, ${c}.</b></h1>
+          <div class="soon-clock" data-clock aria-live="off"></div>
+          <p class="lead">Le ${i} ${p} à ${c}, tout s’ouvre. D’ici là : lance la roulette, tiens ta série, prépare ton profil… et échauffe-toi au Serpent.</p>
+        </div>
+        <div class="hero-fruit" data-fruit></div>
+      </section>
+      <section class="section">
+        <span class="eyebrow">En attendant</span>
+        <div class="today-grid" data-cards></div>
+      </section>
+    </div>`;const f=T(t.querySelector("[data-fruit]"),{onSpun:()=>l()}),l=()=>{const s=S.me,r=t.querySelector("[data-cards]");if(!r||!s)return;const n=(()=>{const a=new Date;return(a.getHours()>9||a.getHours()===9&&a.getMinutes()>=15)&&a.setDate(a.getDate()+1),a.setHours(9,15,0,0),a-Date.now()})(),o=s.streak||{days:0};r.innerHTML=[u("roulette","var(--zest)","ROULETTE · 1 TIRAGE PAR JOUR","Tirage <b>du jour</b>",s.can_spin?"Lance le pomelo juste au-dessus, ou va sur la roulette.":s.spun_today?`Prochain tirage dans ${$(n)}.`:"La roulette tourne à partir de 9 h 15.",s.can_spin?'<a class="btn btn-primary" href="#/roulette">Tourner</a>':'<div class="tag leaf" style="height:40px;justify-content:center;font-size:12px">Fait pour aujourd’hui</div>'),u("flame","var(--flesh)",`SÉRIE · ${o.days} JOUR${o.days>1?"S":""}`,o.claimed_today?"Série <b>validée</b>":"Valide <b>ta série</b>","Passe chaque jour : ta série grimpe, et les bonus avec.",o.claimed_today?'<div class="tag leaf" style="height:40px;justify-content:center;font-size:12px">À demain</div>':'<button class="btn btn-pink" data-streak-claim>Valider aujourd’hui</button>'),u("snake","var(--leaf)","SERPENT · AVANT-PREMIÈRE","Le Serpent <b>est ouvert</b>","Joue dès maintenant : les gains sont divisés par deux jusqu’à l’ouverture.",'<a class="btn btn-primary" href="#/serpent">Jouer</a>'),u("user","var(--sky)","TON PROFIL","Prépare <b>ton arrivée</b>",s.s3?"Dessine ton avatar avant l’ouverture, et revois ta saison 3 en attendant.":"Dessine ton avatar, et relie ton compte de la saison 3 si tu jouais l’an dernier.",`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/profil">${d("edit")}Mon profil</a>${s.s3?`<a class="btn btn-ghost" href="#/wrapped/s3">${d("wrapped")}Mon Wrapped S3</a>`:`<button class="btn btn-ghost" data-s3>${d("star")}Relier S3</button>`}</div>`)].join(""),r.querySelector("[data-streak-claim]")?.addEventListener("click",async()=>{const a=await k("streak_claim").catch(()=>null);a&&(w(a.reward,`Série jour ${a.day}/5`),x()),l()}),r.querySelector("[data-s3]")?.addEventListener("click",()=>j())};l();const b=E.on("me",l);let h=!1;const v=()=>{const s=t.querySelector("[data-clock]");if(!s)return;const r=L(),n=M(r);s.innerHTML=[["jours",n.d],["h",m(n.h)],["min",m(n.m)],["s",m(n.s)]].map(([o,a])=>`<div class="sc-cell"><b class="tnum">${a}</b><span>${o}</span></div>`).join("<i>:</i>"),r<=0&&!h&&(h=!0,R().then(()=>location.reload()))};v();const y=setInterval(v,1e3);return()=>{clearInterval(y),b(),f.dispose()}}};function u(t,e,i,p,c,f){return`<article class="card today-card rise">
+    <span style="color:${e}">${d(t,"").replace('class="ico ','style="width:30px;height:30px" class="ico ')}</span>
+    <span class="label">${i}</span>
+    <h3 class="card-title">${p}</h3>
+    <p class="muted small">${c}</p>
+    <div class="spacer"></div>${f}</article>`}export{F as default};
